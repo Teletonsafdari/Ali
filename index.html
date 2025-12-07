@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت پیام‌رسان - سیستم کامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Reset و تنظیمات پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* رنگ‌های اصلی */
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --danger-color: #f72585;
+            --warning-color: #f8961e;
+            --info-color: #4895ef;
+            
+            /* رنگ‌های خاکستری */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            
+            /* سایه‌ها */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+            
+            /* گوشه‌ها */
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+            --border-radius-xl: 1rem;
+            
+            /* تایپوگرافی */
+            --font-family: 'Vazirmatn', sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* صفحه ورود */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-container {
+            background: white;
+            width: 400px;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            margin: auto;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--gray-800);
+        }
+
+        .tagline {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .form-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-header h2 {
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--gray-600);
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .input-group .show-password {
+            position: absolute;
+            left: 1rem;
+            top: 2.2rem;
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .demo-logins {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .demo-logins p {
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+            text-align: center;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .demo-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--gray-300);
+            background: white;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .demo-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .login-footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+
+        .login-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .features-preview {
+            display: none;
+        }
+
+        /* پنل اصلی */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .top-header {
+            background: white;
+            padding: 0 1.5rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--gray-100);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .logo-text {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .header-center {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 2rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius-lg);
+            font-family: var(--font-family);
+            background: var(--gray-100);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-btn {
+            position: relative;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: all 0.3s;
+        }
+
+        .header-btn:hover {
+            background: var(--gray-100);
+            color: var(--primary-color);
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: none;
+            border: 1px solid var(--gray-300);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-lg);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-profile:hover {
+            border-color: var(--primary-color);
+            background: var(--gray-100);
+        }
+
+        .user-profile img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .user-profile i {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-200);
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .user-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--gray-700);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--gray-100);
+            color: var(--primary-color);
+        }
+
+        .dropdown-menu .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 0.5rem 0;
+        }
+
+        .dropdown-menu .logout {
+            color: var(--danger-color);
+        }
+
+        /* سایدبار */
+        .sidebar {
+            position: fixed;
+            top: 64px;
+            right: 0;
+            bottom: 0;
+            width: 260px;
+            background: white;
+            border-left: 1px solid var(--gray-200);
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 999;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            list-style: none;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: var(--border-radius-md);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item a:hover {
+            background: var(--gray-100);
+            color: var(--primary-color);
+        }
+
+        .nav-item.active a {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-item .badge {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            background: white;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.online {
+            background: var(--success-color);
+            box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+        }
+
+        .credit-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        /* محتوای اصلی */
+        .main-content {
+            margin-top: 64px;
+            margin-right: 260px;
+            padding: 1.5rem;
+            min-height: calc(100vh - 64px);
+            background: var(--gray-100);
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: var(--font-size-2xl);
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* داشبورد */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid transparent;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card.primary {
+            border-top-color: var(--primary-color);
+        }
+
+        .stat-card.success {
+            border-top-color: var(--success-color);
+        }
+
+        .stat-card.warning {
+            border-top-color: var(--warning-color);
+        }
+
+        .stat-card.danger {
+            border-top-color: var(--danger-color);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card.primary .stat-icon {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stat-card.success .stat-icon {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+        }
+
+        .stat-card.warning .stat-icon {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning-color);
+        }
+
+        .stat-card.danger .stat-icon {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--danger-color);
+        }
+
+        .stat-info h3 {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .stat-change.up {
+            color: var(--success-color);
+        }
+
+        .stat-change.down {
+            color: var(--danger-color);
+        }
+
+        .dashboard-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dashboard-col {
+            flex: 1;
+        }
+
+        .dashboard-col.w-2\/3 {
+            flex: 2;
+        }
+
+        .dashboard-col.w-1\/3 {
+            flex: 1;
+        }
+
+        .dashboard-col.w-1\/2 {
+            flex: 1;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h3 {
+            font-size: 1.125rem;
+            color: var(--gray-800);
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .period-select {
+            padding: 0.5rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family);
+            font-size: 0.875rem;
+        }
+
+        .btn-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        .recent-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            background: var(--gray-100);
+            border-right: 4px solid transparent;
+        }
+
+        .message-item.success {
+            border-right-color: var(--success-color);
+        }
+
+        .message-item.pending {
+            border-right-color: var(--warning-color);
+        }
+
+        .message-item.failed {
+            border-right-color: var(--danger-color);
+        }
+
+        .message-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-item.success .message-icon {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+        }
+
+        .message-item.pending .message-icon {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning-color);
+        }
+
+        .message-item.failed .message-icon {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--danger-color);
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-text {
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+
+        .message-meta {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message-cost {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.5rem 1rem;
+            background: var(--gray-100);
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--border-radius-lg);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-action-btn:hover {
+            background: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .quick-action-btn i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .quick-action-btn span {
+            font-weight: 500;
+            color: var(--gray-800);
+            text-align: center;
+        }
+
+        .notifications {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            background: var(--gray-100);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.info {
+            background: rgba(72, 149, 239, 0.1);
+            color: var(--info-color);
+        }
+
+        .notification-icon.success {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-content p {
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* فوتر */
+        .main-footer {
+            margin-right: 260px;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-top: 1px solid var(--gray-200);
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .footer-content p {
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .main-footer {
+                margin-right: 0;
+            }
+            
+            .dashboard-row {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-center {
+                display: none;
+            }
+        }
+
+        /* صفحه ادمین */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        .admin-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .admin-card-title {
+            font-size: 1.125rem;
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+        .admin-card-body {
+            margin-bottom: 1rem;
+        }
+
+        .admin-list {
+            list-style: none;
+        }
+
+        .admin-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .admin-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info {
+            flex: 1;
+            margin: 0 1rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .user-role {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .user-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-inactive {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* صفحه ارسال پیام */
+        .message-form {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recipients-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipients-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family);
+        }
+
+        .recipient-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipient-tag {
+            background: var(--gray-100);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .recipient-tag button {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .message-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            resize: vertical;
+        }
+
+        .message-preview {
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            margin-top: 1rem;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .preview-content {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* پنل سوپر ادمین */
+        .system-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* تاییدیه‌ها */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confirm-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+            color: var(--gray-600);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        /* اسکلتون لودینگ */
+        .skeleton {
+            background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-300) 50%, var(--gray-200) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--border-radius-md);
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه ورود -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-comment-alt"></i>
+                    <h1>پنل مدیریت پیام‌رسان</h1>
+                </div>
+                <p class="tagline">مدیریت حرفه‌ای کمپین‌های پیامکی و مخاطبین</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-header">
+                    <h2>ورود به سیستم</h2>
+                    <p>لطفا اطلاعات حساب خود را وارد کنید</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> نام کاربری
+                        </label>
+                        <input type="text" id="username" name="username" required 
+                               placeholder="نام کاربری یا ایمیل">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> رمز عبور
+                        </label>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="رمز عبور">
+                        <button type="button" class="show-password" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="role">
+                            <i class="fas fa-user-tag"></i> نقش کاربری
+                        </label>
+                        <select id="role" name="role" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="super_admin">سوپر ادمین</option>
+                            <option value="admin">مدیر سازمان</option>
+                            <option value="reseller">نماینده</option>
+                            <option value="user">کاربر عادی</option>
+                        </select>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="checkbox">
+                            <input type="checkbox" name="remember">
+                            <span>مرا به خاطر بسپار</span>
+                        </label>
+                        <a href="#" class="forgot-password">فراموشی رمز عبور؟</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> ورود به سیستم
+                    </button>
+                    
+                    <div class="demo-logins">
+                        <p>ورود دمو:</p>
+                        <div class="demo-buttons">
+                            <button type="button" class="demo-btn super-admin" 
+                                    onclick="demoLogin('superadmin', 'admin123', 'super_admin')">
+                                سوپر ادمین
+                            </button>
+                            <button type="button" class="demo-btn admin" 
+                                    onclick="demoLogin('admin', 'admin123', 'admin')">
+                                مدیر سازمان
+                            </button>
+                            <button type="button" class="demo-btn user" 
+                                    onclick="demoLogin('user', 'user123', 'user')">
+                                کاربر عادی
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="login-footer">
+                <p>نسخه ۲.۰.۰ | پشتیبانی: <a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></p>
+                <p>© ۲۰۲۴ تمامی حقوق محفوظ است</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- پنل اصلی (پنهان شده تا زمان ورود) -->
+    <div class="app-container" id="appContainer">
+        <!-- نوار بالایی -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-comment-alt"></i>
+                    <span class="logo-text">پنل پیام‌رسان</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="جستجو در سیستم...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="header-btn" title="نوتیفیکیشن" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">۳</span>
+                    </button>
+                    <button class="header-btn" title="پیام‌ها" onclick="showMessages()">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">۵</span>
+                    </button>
+                    <button class="header-btn" title="تنظیمات" onclick="showSettings()">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    
+                    <div class="user-dropdown">
+                        <button class="user-profile">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234361ee'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='40' text-anchor='middle' fill='white'%3EU%3C/text%3E%3C/svg%3E" alt="کاربر">
+                            <span class="user-name" id="userName">کاربر</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> پروفایل</a>
+                            <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> تنظیمات</a>
+                            <a href="#" onclick="showActivity()"><i class="fas fa-history"></i> فعالیت‌ها</a>
+                            <div class="divider"></div>
+                            <a href="#" class="logout" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> خروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- سایدبار -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3 class="section-title">اصلی</h3>
+                    <ul>
+                        <li class="nav-item active">
+                            <a href="#" onclick="showDashboard()">
+                                <i class="fas fa-home"></i>
+                                <span>داشبورد</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showMessagesPanel()">
+                                <i class="fas fa-sms"></i>
+                                <span>پیام‌ها</span>
+                                <span class="badge">۱۲</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showContacts()">
+                                <i class="fas fa-users"></i>
+                                <span>مخاطبین</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showCampaigns()">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>کمپین‌ها</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="section-title">تحلیل و گزارش</h3>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="#" onclick="showReports()">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>گزارشات</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showAnalytics()">
+                                <i class="fas fa-chart-line"></i>
+                                <span>تحلیل‌ها</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showLogs()">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>لاگ‌ها</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section" id="adminSection" style="display: none;">
+                    <h3 class="section-title">مدیریت</h3>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="#" onclick="showOrganizations()">
+                                <i class="fas fa-building"></i>
+                                <span>سازمان‌ها</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showUsers()">
+                                <i class="fas fa-user-cog"></i>
+                                <span>کاربران</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showSystemSettings()">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>تنظیمات</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section" id="resellerSection" style="display: none;">
+                    <h3 class="section-title">نمایندگی</h3>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="#" onclick="showCustomers()">
+                                <i class="fas fa-user-tie"></i>
+                                <span>مشتریان</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" onclick="showBilling()">
+                                <i class="fas fa-credit-card"></i>
+                                <span>مالی</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>سیستم آنلاین</span>
+                </div>
+                <div class="credit-info">
+                    <i class="fas fa-coins"></i>
+                    <span>اعتبار: <span id="creditAmount">۱۵۰,۰۰۰</span> تومان</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- محتوای اصلی -->
+        <main class="main-content" id="mainContent">
+            <div class="content-header">
+                <h1 class="page-title" id="pageTitle">داشبورد</h1>
+                <div class="breadcrumb" id="breadcrumb">
+                    <a href="#" onclick="showDashboard()">خانه</a>
+                    <i class="fas fa-chevron-left"></i>
+                    <span>داشبورد</span>
+                </div>
+            </div>
+            
+            <div class="content-body" id="contentBody">
+                <!-- محتوای داشبورد به صورت داینامیک لود می‌شود -->
+                <div id="dashboardContent">
+                    <div class="dashboard">
+                        <!-- خلاصه آمار -->
+                        <div class="stats-summary">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-sms"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>پیام‌های امروز</h3>
+                                    <p class="stat-number">۲,۴۵۰</p>
+                                    <span class="stat-change up">+۱۲٪</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>نرخ تحویل</h3>
+                                    <p class="stat-number">۹۸.۵٪</p>
+                                    <span class="stat-change up">+۰.۵٪</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>مخاطبین</h3>
+                                    <p class="stat-number">۱۲,۴۵۰</p>
+                                    <span class="stat-change up">+۱۵۰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>اعتبار باقی‌مانده</h3>
+                                    <p class="stat-number">۱۵۰,۰۰۰ تومان</p>
+                                    <span class="stat-change down">-۲۵,۰۰۰</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- نمودارها و گزارشات -->
+                        <div class="dashboard-row">
+                            <div class="dashboard-col w-2/3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>آمار پیام‌های ارسالی</h3>
+                                        <div class="card-actions">
+                                            <select class="period-select" id="chartPeriod" onchange="updateChart()">
+                                                <option value="7d">۷ روز گذشته</option>
+                                                <option value="30d">۳۰ روز گذشته</option>
+                                                <option value="90d">۹۰ روز گذشته</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-container">
+                                            <canvas id="messageChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-col w-1/3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>وضعیت پیام‌ها</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-container">
+                                            <canvas id="statusChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- فعالیت‌های اخیر -->
+                        <div class="dashboard-row">
+                            <div class="dashboard-col w-1/2">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>پیام‌های اخیر</h3>
+                                        <a href="#" class="btn-link" onclick="showMessagesPanel()">مشاهده همه</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="recent-messages">
+                                            <div class="message-item success">
+                                                <div class="message-icon">
+                                                    <i class="fas fa-check-circle"></i>
+                                                </div>
+                                                <div class="message-content">
+                                                    <p class="message-text">پیام خوش آمدگویی به ۱۵۰ کاربر جدید</p>
+                                                    <p class="message-meta">
+                                                        <span>۰۹:۳۰ امروز</span>
+                                                        <span>•</span>
+                                                        <span>۱۵۰ گیرنده</span>
+                                                    </p>
+                                                </div>
+                                                <div class="message-cost">
+                                                    ۴۵,۰۰۰ تومان
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="message-item pending">
+                                                <div class="message-icon">
+                                                    <i class="fas fa-clock"></i>
+                                                </div>
+                                                <div class="message-content">
+                                                    <p class="message-text">کمپین تبلیغاتی محصول جدید</p>
+                                                    <p class="message-meta">
+                                                        <span>در حال ارسال</span>
+                                                        <span>•</span>
+                                                        <span>۲,۰۰۰ گیرنده</span>
+                                                    </p>
+                                                </div>
+                                                <div class="message-cost">
+                                                    در حال محاسبه
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="message-item failed">
+                                                <div class="message-icon">
+                                                    <i class="fas fa-exclamation-circle"></i>
+                                                </div>
+                                                <div class="message-content">
+                                                    <p class="message-text">یادآوری پرداخت - برخی خطاها</p>
+                                                    <p class="message-meta">
+                                                        <span>دیروز ۱۴:۳۰</span>
+                                                        <span>•</span>
+                                                        <span>۸۵۰ گیرنده</span>
+                                                    </p>
+                                                </div>
+                                                <div class="message-cost">
+                                                    ۲۵,۵۰۰ تومان
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-col w-1/2">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>اقدامات سریع</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="quick-actions">
+                                            <button class="quick-action-btn" onclick="sendMessage()">
+                                                <i class="fas fa-plus-circle"></i>
+                                                <span>ارسال پیام جدید</span>
+                                            </button>
+                                            <button class="quick-action-btn" onclick="addContact()">
+                                                <i class="fas fa-user-plus"></i>
+                                                <span>اضافه کردن مخاطب</span>
+                                            </button>
+                                            <button class="quick-action-btn" onclick="importContacts()">
+                                                <i class="fas fa-file-import"></i>
+                                                <span>ورود مخاطبین از فایل</span>
+                                            </button>
+                                            <button class="quick-action-btn" onclick="showReports()">
+                                                <i class="fas fa-chart-pie"></i>
+                                                <span>گزارش عملکرد</span>
+                                            </button>
+                                            <button class="quick-action-btn" onclick="showSettings()">
+                                                <i class="fas fa-cog"></i>
+                                                <span>تنظیمات حساب</span>
+                                            </button>
+                                            <button class="quick-action-btn" onclick="showApiManagement()">
+                                                <i class="fas fa-key"></i>
+                                                <span>مدیریت API</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- اطلاعیه‌ها -->
+                        <div class="dashboard-row">
+                            <div class="dashboard-col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>آخرین اطلاعیه‌های سیستم</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="notifications">
+                                            <div class="notification-item">
+                                                <div class="notification-icon info">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </div>
+                                                <div class="notification-content">
+                                                    <h4>بروزرسانی سیستم</h4>
+                                                    <p>سیستم در تاریخ ۱۴۰۳/۰۱/۲۰ از ساعت ۰۲:۰۰ تا ۰۴:۰۰ برای بروزرسانی قطع خواهد بود.</p>
+                                                    <span class="notification-time">۲ ساعت پیش</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="notification-item">
+                                                <div class="notification-icon success">
+                                                    <i class="fas fa-check-circle"></i>
+                                                </div>
+                                                <div class="notification-content">
+                                                    <h4>افزایش نرخ تحویل</h4>
+                                                    <p>نرخ تحویل پیام‌ها در اپراتور همراه اول ۱۵٪ افزایش یافته است.</p>
+                                                    <span class="notification-time">۱ روز پیش</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- فوتر -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>پنل مدیریت پیام‌رسان | نسخه ۲.۰.۰</p>
+                <p>پشتیبانی فنی: ۰۲۱-۱۲۳۴۵۶۷۸ | <a href="mailto:support@messaging.ir">support@messaging.ir</a></p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- مدال تایید -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">تایید عملیات</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                آیا از انجام این عملیات اطمینان دارید؟
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hideModal()">لغو</button>
+                <button class="btn btn-primary" id="confirmBtn" onclick="confirmAction()">تایید</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // داده‌های نمونه
+        const sampleData = {
+            users: {
+                super_admin: {
+                    name: "سوپر ادمین",
+                    permissions: ['all'],
+                    credit: 1000000
+                },
+                admin: {
+                    name: "مدیر سازمان",
+                    permissions: ['dashboard', 'messages', 'contacts', 'reports', 'team'],
+                    credit: 500000
+                },
+                user: {
+                    name: "کاربر عادی",
+                    permissions: ['dashboard', 'messages', 'contacts'],
+                    credit: 150000
+                }
+            },
+            
+            messages: {
+                daily: [
+                    { date: '۱۴۰۳/۰۱/۰۱', sent: 1200, delivered: 1180 },
+                    { date: '۱۴۰۳/۰۱/۰۲', sent: 1350, delivered: 1330 },
+                    { date: '۱۴۰۳/۰۱/۰۳', sent: 1100, delivered: 1080 },
+                    { date: '۱۴۰۳/۰۱/۰۴', sent: 1450, delivered: 1420 },
+                    { date: '۱۴۰۳/۰۱/۰۵', sent: 1300, delivered: 1280 },
+                    { date: '۱۴۰۳/۰۱/۰۶', sent: 1250, delivered: 1230 },
+                    { date: '۱۴۰۳/۰۱/۰۷', sent: 1400, delivered: 1380 }
+                ],
+                status: {
+                    delivered: 85,
+                    failed: 5,
+                    pending: 10
+                }
+            }
+        };
+        
+        // وضعیت فعلی
+        let currentUser = null;
+        let currentRole = null;
+        let messageChart = null;
+        let statusChart = null;
+        let currentModalAction = null;
+        
+        // توابع اصلی
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.querySelector('.show-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.className = 'fas fa-eye';
+            }
+        }
+        
+        function demoLogin(username, password, role) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            document.getElementById('role').value = role;
+            login();
+        }
+        
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            if (!username || !password || !role) {
+                alert('لطفا تمام فیلدها را پر کنید');
+                return;
+            }
+            
+            // شبیه‌سازی ورود موفق
+            currentUser = username;
+            currentRole = role;
+            
+            // نمایش پنل مناسب
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            
+            // تنظیم اطلاعات کاربر
+            document.getElementById('userName').textContent = sampleData.users[role]?.name || username;
+            document.getElementById('creditAmount').textContent = sampleData.users[role]?.credit.toLocaleString() || '0';
+            
+            // نمایش بخش‌های مناسب بر اساس نقش
+            if (role === 'super_admin' || role === 'admin') {
+                document.getElementById('adminSection').style.display = 'block';
+            }
+            
+            if (role === 'reseller') {
+                document.getElementById('resellerSection').style.display = 'block';
+            }
+            
+            // نمایش داشبورد
+            showDashboard();
+        }
+        
+        function logout() {
+            if (confirm('آیا از حساب خود خارج می‌شوید؟')) {
+                currentUser = null;
+                currentRole = null;
+                document.getElementById('appContainer').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('loginForm').reset();
+            }
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        // توابع نمایش صفحات
+        function showDashboard() {
+            updatePageTitle('داشبورد');
+            updateBreadcrumb('خانه', 'داشبورد');
+            
+            const content = `
+                <div class="dashboard">
+                    <!-- خلاصه آمار -->
+                    <div class="stats-summary">
+                        <div class="stat-card primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-sms"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>پیام‌های امروز</h3>
+                                <p class="stat-number">۲,۴۵۰</p>
+                                <span class="stat-change up">+۱۲٪</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>نرخ تحویل</h3>
+                                <p class="stat-number">۹۸.۵٪</p>
+                                <span class="stat-change up">+۰.۵٪</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>مخاطبین</h3>
+                                <p class="stat-number">۱۲,۴۵۰</p>
+                                <span class="stat-change up">+۱۵۰</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card danger">
+                            <div class="stat-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>اعتبار باقی‌مانده</h3>
+                                <p class="stat-number">${sampleData.users[currentRole]?.credit.toLocaleString() || '0'} تومان</p>
+                                <span class="stat-change ${currentRole === 'super_admin' ? 'up' : 'down'}">${currentRole === 'super_admin' ? '+۱۰۰,۰۰۰' : '-۲۵,۰۰۰'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- نمودارها -->
+                    <div class="dashboard-row">
+                        <div class="dashboard-col w-2/3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>آمار پیام‌های ارسالی</h3>
+                                    <div class="card-actions">
+                                        <select class="period-select" onchange="updateChart()">
+                                            <option value="7d">۷ روز گذشته</option>
+                                            <option value="30d">۳۰ روز گذشته</option>
+                                            <option value="90d">۹۰ روز گذشته</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="messageChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-col w-1/3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>وضعیت پیام‌ها</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <canvas id="statusChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- فعالیت‌های اخیر -->
+                    <div class="dashboard-row">
+                        <div class="dashboard-col w-1/2">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>پیام‌های اخیر</h3>
+                                    <a href="#" class="btn-link" onclick="showMessagesPanel()">مشاهده همه</a>
+                                </div>
+                                <div class="card-body">
+                                    <div class="recent-messages" id="recentMessages"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-col w-1/2">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>اقدامات سریع</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="quick-actions">
+                                        <button class="quick-action-btn" onclick="sendMessage()">
+                                            <i class="fas fa-plus-circle"></i>
+                                            <span>ارسال پیام جدید</span>
+                                        </button>
+                                        <button class="quick-action-btn" onclick="addContact()">
+                                            <i class="fas fa-user-plus"></i>
+                                            <span>اضافه کردن مخاطب</span>
+                                        </button>
+                                        <button class="quick-action-btn" onclick="importContacts()">
+                                            <i class="fas fa-file-import"></i>
+                                            <span>ورود مخاطبین از فایل</span>
+                                        </button>
+                                        <button class="quick-action-btn" onclick="showReports()">
+                                            <i class="fas fa-chart-pie"></i>
+                                            <span>گزارش عملکرد</span>
+                                        </button>
+                                        <button class="quick-action-btn" onclick="showSettings()">
+                                            <i class="fas fa-cog"></i>
+                                            <span>تنظیمات حساب</span>
+                                        </button>
+                                        <button class="quick-action-btn" onclick="showApiManagement()">
+                                            <i class="fas fa-key"></i>
+                                            <span>مدیریت API</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+            updateNavItem('dashboard');
+            renderCharts();
+            loadRecentMessages();
+        }
+        
+        function showMessagesPanel() {
+            updatePageTitle('پیام‌ها');
+            updateBreadcrumb('خانه', 'پیام‌ها');
+            
+            const content = `
+                <div class="message-form">
+                    <div class="form-tabs">
+                        <button class="tab-btn active" onclick="switchTab('quick')">ارسال سریع</button>
+                        <button class="tab-btn" onclick="switchTab('bulk')">ارسال گروهی</button>
+                        <button class="tab-btn" onclick="switchTab('schedule')">زمان‌بندی شده</button>
+                    </div>
+                    
+                    <div id="quickTab">
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-user-friends"></i>
+                                دریافت‌کنندگان
+                            </h3>
+                            <div class="recipients-input">
+                                <input type="text" id="recipientInput" placeholder="شماره موبایل یا نام مخاطب">
+                                <button class="btn btn-primary" onclick="addRecipient()">افزودن</button>
+                            </div>
+                            <div class="recipient-tags" id="recipientTags"></div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-edit"></i>
+                                محتوای پیام
+                            </h3>
+                            <textarea class="message-textarea" id="messageContent" 
+                                      placeholder="متن پیام خود را وارد کنید..." 
+                                      rows="5"></textarea>
+                            <div class="message-preview">
+                                <div class="preview-header">
+                                    <span>پیش‌نمایش پیام</span>
+                                    <span>تعداد کاراکتر: <span id="charCount">0</span></span>
+                                </div>
+                                <div class="preview-content" id="messagePreview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-cog"></i>
+                                تنظیمات
+                            </h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <label>شماره فرستنده</label>
+                                    <select style="width: 100%; padding: 0.75rem; margin-top: 0.5rem;">
+                                        <option>۳۰۰۰۷۶۵</option>
+                                        <option>۵۰۰۰۲۰</option>
+                                        <option>۱۰۰۰۴۵</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>اولویت ارسال</label>
+                                    <select style="width: 100%; padding: 0.75rem; margin-top: 0.5rem;">
+                                        <option>عادی</option>
+                                        <option>بالا</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <div class="action-buttons">
+                                <button class="btn btn-success" onclick="sendMessageNow()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    ارسال پیام
+                                </button>
+                                <button class="btn btn-warning" onclick="saveDraft()">
+                                    <i class="fas fa-save"></i>
+                                    ذخیره پیش‌نویس
+                                </button>
+                            </div>
+                            <button class="btn btn-outline" onclick="showPreview()">
+                                <i class="fas fa-eye"></i>
+                                پیش‌نمایش کامل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+            updateNavItem('messages');
+            
+            // اضافه کردن ایونت‌ها
+            document.getElementById('messageContent').addEventListener('input', updatePreview);
+        }
+        
+        function showContacts() {
+            updatePageTitle('مخاطبین');
+            updateBreadcrumb('خانه', 'مخاطبین');
+            
+            const contacts = [
+                { id: 1, name: 'علی محمدی', phone: '09123456789', group: 'مشتریان', lastContact: '۱۴۰۳/۰۱/۱۰' },
+                { id: 2, name: 'فاطمه رضایی', phone: '09129876543', group: 'همکاران', lastContact: '۱۴۰۳/۰۱/۰۹' },
+                { id: 3, name: 'محمد حسینی', phone: '09351234567', group: 'مشتریان', lastContact: '۱۴۰۳/۰۱/۰۸' },
+                { id: 4, name: 'سارا کریمی', phone: '09107654321', group: 'دوستان', lastContact: '۱۴۰۳/۰۱/۰۷' },
+                { id: 5, name: 'رضا احمدی', phone: '09151112233', group: 'مشتریان', lastContact: '۱۴۰۳/۰۱/۰۶' }
+            ];
+            
+            let contactsHtml = '';
+            contacts.forEach(contact => {
+                contactsHtml += `
+                    <div class="admin-list-item">
+                        <div class="user-avatar">
+                            ${contact.name.charAt(0)}
+                        </div>
+                        <div class="user-info">
+                            <div class="user-name">${contact.name}</div>
+                            <div class="user-role">${contact.phone} - ${contact.group}</div>
+                        </div>
+                        <div class="user-status status-active">
+                            ${contact.lastContact}
+                        </div>
+                        <button class="header-btn" onclick="editContact(${contact.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            const content = `
+                <div class="card">
+                    <div class="card-header">
+                        <h3>لیست مخاطبین</h3>
+                        <button class="btn btn-primary" onclick="addContact()">
+                            <i class="fas fa-user-plus"></i>
+                            افزودن مخاطب جدید
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="admin-list">
+                            ${contactsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+            updateNavItem('contacts');
+        }
+        
+        function showUsers() {
+            updatePageTitle('مدیریت کاربران');
+            updateBreadcrumb('خانه', 'مدیریت', 'کاربران');
+            
+            const users = [
+                { id: 1, name: 'سوپر ادمین', email: 'super@example.com', role: 'super_admin', status: 'active' },
+                { id: 2, name: 'مدیر سازمان', email: 'admin@example.com', role: 'admin', status: 'active' },
+                { id: 3, name: 'کاربر عادی ۱', email: 'user1@example.com', role: 'user', status: 'active' },
+                { id: 4, name: 'کاربر عادی ۲', email: 'user2@example.com', role: 'user', status: 'inactive' },
+                { id: 5, name: 'نماینده ۱', email: 'reseller@example.com', role: 'reseller', status: 'active' }
+            ];
+            
+            let usersHtml = '';
+            users.forEach(user => {
+                usersHtml += `
+                    <div class="admin-list-item">
+                        <div class="user-avatar">
+                            ${user.name.charAt(0)}
+                        </div>
+                        <div class="user-info">
+                            <div class="user-name">${user.name}</div>
+                            <div class="user-role">${user.email} - ${user.role}</div>
+                        </div>
+                        <div class="user-status ${user.status === 'active' ? 'status-active' : 'status-inactive'}">
+                            ${user.status === 'active' ? 'فعال' : 'غیرفعال'}
+                        </div>
+                        <button class="header-btn" onclick="editUser(${user.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            const content = `
+                <div class="card">
+                    <div class="card-header">
+                        <h3>کاربران سیستم</h3>
+                        <button class="btn btn-primary" onclick="addUser()">
+                            <i class="fas fa-user-plus"></i>
+                            افزودن کاربر جدید
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="admin-list">
+                            ${usersHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+            updateNavItem('users');
+        }
+        
+        function showOrganizations() {
+            updatePageTitle('مدیریت سازمان‌ها');
+            updateBreadcrumb('خانه', 'مدیریت', 'سازمان‌ها');
+            
+            const content = `
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">سازمان‌ها</h3>
+                            <span class="badge">۱۲</span>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تعداد سازمان‌های فعال در سیستم</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showAllOrganizations()">مشاهده همه</button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">کاربران</h3>
+                            <span class="badge">۲۵۰</span>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تعداد کل کاربران سازمان‌ها</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showAllUsers()">مشاهده همه</button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">پیام‌ها</h3>
+                            <span class="badge">۱۲۰,۰۰۰</span>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تعداد پیام‌های ارسالی ماه جاری</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showMessagesReport()">گزارش کامل</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+        }
+        
+        function showSettings() {
+            updatePageTitle('تنظیمات سیستم');
+            updateBreadcrumb('خانه', 'تنظیمات');
+            
+            const content = `
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">تنظیمات حساب</h3>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تنظیمات پروفایل، اعلان‌ها و امنیت</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showAccountSettings()">ویرایش</button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">تنظیمات پیام‌رسانی</h3>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تنظیمات ارسال، قالب‌ها و محدودیت‌ها</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showMessagingSettings()">ویرایش</button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">API و یکپارچه‌سازی</h3>
+                        </div>
+                        <div class="admin-card-body">
+                            <p>تنظیمات API، Webhook و اتصالات</p>
+                        </div>
+                        <button class="btn btn-block" onclick="showApiSettings()">ویرایش</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contentBody').innerHTML = content;
+        }
+        
+        // توابع کمکی
+        function updatePageTitle(title) {
+            document.getElementById('pageTitle').textContent = title;
+        }
+        
+        function updateBreadcrumb(...items) {
+            const breadcrumb = document.getElementById('breadcrumb');
+            let html = '';
+            
+            items.forEach((item, index) => {
+                if (index === 0) {
+                    html += `<a href="#" onclick="showDashboard()">${item}</a>`;
+                } else if (index < items.length - 1) {
+                    html += `<i class="fas fa-chevron-left"></i><a href="#">${item}</a>`;
+                } else {
+                    html += `<i class="fas fa-chevron-left"></i><span>${item}</span>`;
+                }
+            });
+            
+            breadcrumb.innerHTML = html;
+        }
+        
+        function updateNavItem(activeItem) {
+            // حذف کلاس active از همه
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // اضافه کردن کلاس active به آیتم انتخاب شده
+            const navItems = document.querySelectorAll('.nav-item');
+            switch(activeItem) {
+                case 'dashboard':
+                    navItems[0].classList.add('active');
+                    break;
+                case 'messages':
+                    navItems[1].classList.add('active');
+                    break;
+                case 'contacts':
+                    navItems[2].classList.add('active');
+                    break;
+                case 'campaigns':
+                    navItems[3].classList.add('active');
+                    break;
+            }
+        }
+        
+        function renderCharts() {
+            // نمودار پیام‌ها
+            const messageCtx = document.getElementById('messageChart')?.getContext('2d');
+            if (messageCtx && messageChart) {
+                messageChart.destroy();
+            }
+            
+            if (messageCtx) {
+                messageChart = new Chart(messageCtx, {
+                    type: 'line',
+                    data: {
+                        labels: sampleData.messages.daily.map(d => d.date),
+                        datasets: [{
+                            label: 'پیام‌های ارسال شده',
+                            data: sampleData.messages.daily.map(d => d.sent),
+                            borderColor: '#4361ee',
+                            backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'پیام‌های تحویل شده',
+                            data: sampleData.messages.daily.map(d => d.delivered),
+                            borderColor: '#4cc9f0',
+                            backgroundColor: 'rgba(76, 201, 240, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        family: 'Vazirmatn'
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    font: {
+                                        family: 'Vazirmatn'
+                                    }
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        family: 'Vazirmatn'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // نمودار وضعیت
+            const statusCtx = document.getElementById('statusChart')?.getContext('2d');
+            if (statusCtx && statusChart) {
+                statusChart.destroy();
+            }
+            
+            if (statusCtx) {
+                statusChart = new Chart(statusCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['تحویل شده', 'ناموفق', 'در انتظار'],
+                        datasets: [{
+                            data: [
+                                sampleData.messages.status.delivered,
+                                sampleData.messages.status.failed,
+                                sampleData.messages.status.pending
+                            ],
+                            backgroundColor: [
+                                '#4cc9f0',
+                                '#f72585',
+                                '#f8961e'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        family: 'Vazirmatn'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        function loadRecentMessages() {
+            const recentMessages = [
+                { type: 'success', text: 'پیام خوش آمدگویی به ۱۵۰ کاربر جدید', time: '۰۹:۳۰ امروز', count: 150, cost: '۴۵,۰۰۰ تومان' },
+                { type: 'pending', text: 'کمپین تبلیغاتی محصول جدید', time: 'در حال ارسال', count: 2000, cost: 'در حال محاسبه' },
+                { type: 'failed', text: 'یادآوری پرداخت - برخی خطاها', time: 'دیروز ۱۴:۳۰', count: 850, cost: '۲۵,۵۰۰ تومان' }
+            ];
+            
+            let html = '';
+            recentMessages.forEach(msg => {
+                html += `
+                    <div class="message-item ${msg.type}">
+                        <div class="message-icon">
+                            <i class="fas fa-${msg.type === 'success' ? 'check-circle' : msg.type === 'pending' ? 'clock' : 'exclamation-circle'}"></i>
+                        </div>
+                        <div class="message-content">
+                            <p class="message-text">${msg.text}</p>
+                            <p class="message-meta">
+                                <span>${msg.time}</span>
+                                <span>•</span>
+                                <span>${msg.count.toLocaleString()} گیرنده</span>
+                            </p>
+                        </div>
+                        <div class="message-cost">
+                            ${msg.cost}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            const container = document.getElementById('recentMessages');
+            if (container) {
+                container.innerHTML = html;
+            }
+        }
+        
+        function updateChart() {
+            // شبیه‌سازی بروزرسانی نمودار
+            if (messageChart) {
+                messageChart.data.datasets[0].data = sampleData.messages.daily.map(d => d.sent + Math.floor(Math.random() * 200));
+                messageChart.data.datasets[1].data = sampleData.messages.daily.map(d => d.delivered + Math.floor(Math.random() * 200));
+                messageChart.update();
+            }
+        }
+        
+        function switchTab(tabName) {
+            // شبیه‌سازی تغییر تب
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        function addRecipient() {
+            const input = document.getElementById('recipientInput');
+            const value = input.value.trim();
+            
+            if (value) {
+                const tagsContainer = document.getElementById('recipientTags');
+                const tag = document.createElement('div');
+                tag.className = 'recipient-tag';
+                tag.innerHTML = `
+                    ${value}
+                    <button onclick="this.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                tagsContainer.appendChild(tag);
+                input.value = '';
+            }
+        }
+        
+        function updatePreview() {
+            const textarea = document.getElementById('messageContent');
+            const preview = document.getElementById('messagePreview');
+            const charCount = document.getElementById('charCount');
+            
+            if (preview && textarea && charCount) {
+                preview.textContent = textarea.value;
+                charCount.textContent = textarea.value.length;
+            }
+        }
+        
+        function sendMessageNow() {
+            showModal('ارسال پیام', 'آیا از ارسال پیام اطمینان دارید؟', () => {
+                alert('پیام با موفقیت ارسال شد!');
+                showDashboard();
+            });
+        }
+        
+        function showModal(title, message, callback) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = message;
+            document.getElementById('confirmModal').classList.add('active');
+            currentModalAction = callback;
+        }
+        
+        function hideModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            currentModalAction = null;
+        }
+        
+        function confirmAction() {
+            if (currentModalAction) {
+                currentModalAction();
+            }
+            hideModal();
+        }
+        
+        // توابع placeholder برای سایر بخش‌ها
+        function showProfile() { alert('صفحه پروفایل به زودی اضافه خواهد شد'); }
+        function showActivity() { alert('صفحه فعالیت‌ها به زودی اضافه خواهد شد'); }
+        function sendMessage() { showMessagesPanel(); }
+        function addContact() { alert('افزودن مخاطب جدید'); }
+        function importContacts() { alert('ورود مخاطبین از فایل'); }
+        function showReports() { alert('صفحه گزارش‌ها به زودی اضافه خواهد شد'); }
+        function showAnalytics() { alert('صفحه تحلیل‌ها به زودی اضافه خواهد شد'); }
+        function showLogs() { alert('صفحه لاگ‌ها به زودی اضافه خواهد شد'); }
+        function showCampaigns() { alert('صفحه کمپین‌ها به زودی اضافه خواهد شد'); }
+        function showApiManagement() { alert('صفحه مدیریت API به زودی اضافه خواهد شد'); }
+        function showBilling() { alert('صفحه مالی به زودی اضافه خواهد شد'); }
+        function showCustomers() { alert('صفحه مشتریان به زودی اضافه خواهد شد'); }
+        function showNotifications() { alert('صفحه نوتیفیکیشن‌ها به زودی اضافه خواهد شد'); }
+        function saveDraft() { alert('پیام ذخیره شد'); }
+        function showPreview() { alert('پیش‌نمایش کامل'); }
+        function editContact(id) { alert(`ویرایش مخاطب با شناسه ${id}`); }
+        function addUser() { alert('افزودن کاربر جدید'); }
+        function editUser(id) { alert(`ویرایش کاربر با شناسه ${id}`); }
+        function showAllOrganizations() { alert('نمایش همه سازمان‌ها'); }
+        function showAllUsers() { alert('نمایش همه کاربران'); }
+        function showMessagesReport() { alert('گزارش پیام‌ها'); }
+        function showAccountSettings() { alert('تنظیمات حساب'); }
+        function showMessagingSettings() { alert('تنظیمات پیام‌رسانی'); }
+        function showApiSettings() { alert('تنظیمات API'); }
+        function showSystemSettings() { showSettings(); }
+        
+        // ایونت‌های اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            // فرم ورود
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // تنظیم Enter برای ورود
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+            
+            // برای دمو - به صورت خودکار لاگین نکن
+            // demoLogin('user', 'user123', 'user');
+        });
+    </script>
+</body>
+</html>
